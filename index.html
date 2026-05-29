@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Histone Database</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <img class="hero-image" src="assets/nucleosome-hero.png" alt="Scientific visualization of DNA wrapped around histone cores">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Chromatin reference</p>
+          <h1>Histone Database</h1>
+          <div class="search-panel">
+            <label class="search-label" for="searchInput">Search histones, marks, functions, or modifications</label>
+            <div class="search-row">
+              <input id="searchInput" type="search" placeholder="Try H3K27me3, enhancer, H2A, acetylation">
+              <button id="clearSearch" type="button" aria-label="Clear search">Clear</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary-strip" aria-label="Database summary">
+        <article>
+          <span id="familyCount">0</span>
+          <p>Families</p>
+        </article>
+        <article>
+          <span id="variantCount">0</span>
+          <p>Variants</p>
+        </article>
+        <article>
+          <span id="markCount">0</span>
+          <p>Marks</p>
+        </article>
+        <article>
+          <span id="mutantCount">0</span>
+          <p>Engineered mutants</p>
+        </article>
+        <article>
+          <span id="visibleCount">0</span>
+          <p>Visible records</p>
+        </article>
+      </section>
+
+      <section class="core-section" aria-label="Unmodified core histones">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Nucleosome core</p>
+            <h2>Unmodified core histones</h2>
+          </div>
+        </div>
+        <div id="coreGrid" class="species-list"></div>
+      </section>
+
+      <section class="mutant-section" aria-label="Engineered histone mutants">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Engineered proteins</p>
+            <h2>Engineered mutants</h2>
+          </div>
+        </div>
+        <div id="mutantGrid" class="species-list"></div>
+      </section>
+
+      <section class="workspace">
+        <aside class="filters" aria-label="Filters">
+          <div class="filter-group">
+            <h2>Family</h2>
+            <div id="familyFilters" class="chip-grid"></div>
+          </div>
+          <div class="filter-group">
+            <h2>Modification</h2>
+            <div id="modificationFilters" class="chip-grid"></div>
+          </div>
+        </aside>
+
+        <section class="records" aria-label="Histone records">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Curated marks</p>
+              <h2>Histone mark browser</h2>
+            </div>
+            <div class="record-actions">
+              <select id="sortSelect" aria-label="Sort records">
+                <option value="family">Sort by family</option>
+                <option value="mark">Sort by mark</option>
+                <option value="function">Sort by function</option>
+              </select>
+              <button id="exportCsv" type="button">Export CSV</button>
+            </div>
+          </div>
+          <div id="markGrid" class="mark-grid"></div>
+        </section>
+      </section>
+
+      <section class="variant-section" aria-label="Histone variants">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Protein catalog</p>
+            <h2>Variants</h2>
+          </div>
+        </div>
+        <div id="variantTable" class="species-list"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
